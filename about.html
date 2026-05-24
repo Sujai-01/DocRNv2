@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Dr. Rigved Nittala — Surgical Oncologist</title>
+<meta name="theme-color" content="#1B5E4B"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="shared.css">
+<style>
+.profile-wrap{display:flex;flex-direction:column;gap:32px;max-width:1100px;margin:0 auto}
+.profile-photo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow)}
+.profile-photo-card img{width:100%;height:340px;object-fit:cover;object-position:top;display:block}
+.profile-photo-info{padding:24px}
+.profile-name{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--navy);margin-bottom:4px}
+.profile-role{font-size:16px;color:var(--green);font-weight:700;margin-bottom:16px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;font-weight:700;letter-spacing:.06em;padding:6px 14px;background:var(--green-pale);border:1.5px solid var(--green);color:var(--green);border-radius:20px;font-family:var(--sans)}
+.info-block{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.info-row{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--border);align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:40px;height:40px;background:var(--green-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.info-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-text);margin-bottom:3px;font-family:var(--sans)}
+.info-val{font-size:16px;font-weight:500;color:var(--text);line-height:1.4}
+.info-sub{font-size:14px;color:var(--grey-text);margin-top:2px}
+.green-pill{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px;font-family:var(--sans)}
+.bio-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:16px;border-left:4px solid var(--green)}
+.bio-card.navy{border-left-color:var(--navy)}
+.bio-card-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.bio-card ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.bio-card li{font-size:17px;color:var(--text-light);line-height:1.75;padding-left:22px;position:relative;font-weight:300}
+.bio-card li::before{content:'→';position:absolute;left:0;color:var(--green);font-weight:700}
+.career-img{width:100%;border-radius:var(--radius-xl);box-shadow:var(--shadow);display:block;margin:24px 0}
+.exp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:14px;border-left:4px solid var(--green-light);transition:box-shadow .2s}
+.exp-card:hover{box-shadow:var(--shadow)}
+.exp-card.current{border-left-color:var(--green)}
+.exp-role{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.exp-org{font-size:15px;color:var(--green);font-weight:700;margin-bottom:10px}
+.exp-bullets{padding-left:18px;margin-top:10px}
+.exp-bullets li{font-size:16px;color:var(--text-light);line-height:1.75;margin-bottom:6px;font-weight:300}
+.current-pill{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:10px;font-family:var(--sans)}
+.edu-card{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:12px}
+.edu-icon{width:46px;height:46px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.edu-deg{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.edu-school{font-size:15px;color:var(--green);font-weight:700}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.skill{font-size:13px;font-weight:700;letter-spacing:.05em;padding:9px 16px;border:1.5px solid var(--border);color:var(--text);background:var(--white);border-radius:8px;transition:all .2s;font-family:var(--sans)}
+.skill:hover{border-color:var(--green);color:var(--green);background:var(--green-pale)}
+.skill.hi{background:var(--green-pale);border-color:var(--green);color:var(--green)}
+.social-card{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1.5px solid var(--border);border-radius:var(--radius-lg);text-decoration:none;color:var(--text);transition:all .2s;background:var(--white);margin-bottom:10px}
+.social-card:hover{border-color:var(--green);background:var(--green-xpale);transform:translateX(3px)}
+.social-icon-box{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--grey-light);flex-shrink:0}
+.social-name{font-size:15px;font-weight:700;color:var(--text)}
+.social-handle{font-size:13px;color:var(--grey-text)}
+.linkedin-big{background:linear-gradient(135deg,#0077B5,#005885);border-radius:var(--radius-lg);padding:20px 22px;display:flex;align-items:center;gap:16px;text-decoration:none;margin-bottom:10px}
+.li-logo{width:48px;height:48px;background:white;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.li-name{font-family:var(--serif);font-size:18px;font-weight:700;color:white;margin-bottom:2px}
+.li-sub{font-size:13px;color:rgba(255,255,255,.75)}
+@media(min-width:768px){
+  .profile-wrap{flex-direction:row;align-items:start;gap:40px}
+  .profile-left{width:340px;flex-shrink:0}
+  .profile-right{flex:1}
+  .section{padding:100px 48px}
+}
+</style>
+</head>
+<body>
+<!-- SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo">Dr. Rigved Nittala<small>Surgical Oncologist</small></div><button class="sidebar-close" onclick="closeSidebar()">✕</button></div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link"><div class="sidebar-link-icon">🏠</div><div><div class="sidebar-link-label">Home</div><div class="sidebar-link-desc">Back to homepage</div></div></a>
+    <a href="about.html" class="sidebar-link active"><div class="sidebar-link-icon">👨‍⚕️</div><div><div class="sidebar-link-label">About</div><div class="sidebar-link-desc">Background &amp; credentials</div></div></a>
+    <a href="research.html" class="sidebar-link"><div class="sidebar-link-icon">🔬</div><div><div class="sidebar-link-label">Research</div><div class="sidebar-link-desc">24 publications</div></div></a>
+    <a href="faq.html" class="sidebar-link"><div class="sidebar-link-icon">💬</div><div><div class="sidebar-link-label">FAQ</div><div class="sidebar-link-desc">Patient questions answered</div></div></a>
+    <a href="blog.html" class="sidebar-link"><div class="sidebar-link-icon">📝</div><div><div class="sidebar-link-label">Blog</div><div class="sidebar-link-desc">Cancer care articles</div></div></a>
+    <a href="gallery.html" class="sidebar-link"><div class="sidebar-link-icon">🖼️</div><div><div class="sidebar-link-label">Gallery</div><div class="sidebar-link-desc">Photos &amp; events</div></div></a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-footer-title">Contact</div><div class="sidebar-contact"><a href="tel:+917266969555">📞 +91 726 6969 555</a><a href="mailto:drrigved@drrigved.com">✉️ drrigved@drrigved.com</a><a href="https://wa.me/917266969555" target="_blank">💬 WhatsApp</a></div></div>
+</aside>
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+<div class="panel" id="bookPanel">
+  <div class="panel-handle"></div>
+  <div class="panel-header"><div class="panel-title">Book a Consultation</div><div class="panel-sub">We will get back within 24 hours</div></div>
+  <div class="panel-body">
+    <div class="fg-row"><div class="fg"><label>Name</label><input type="text" id="bname" placeholder="Your full name"></div><div class="fg"><label>Phone</label><input type="tel" id="bphone" placeholder="+91 XXXXX XXXXX"></div></div>
+    <div class="fg"><label>Email</label><input type="email" id="bemail" placeholder="your@email.com"></div>
+    <div class="fg"><label>Type</label><select id="btype"><option value="">Select...</option><option>First Consultation</option><option>Second Opinion on Diagnosis</option><option>Second Opinion on Treatment</option><option>Post-Surgery Follow-Up</option></select></div>
+    <div class="fg"><label>Message</label><textarea id="bmsg" placeholder="Briefly describe your situation..."></textarea></div>
+    <a href="https://wa.me/917266969555" target="_blank" class="btn btn-full" style="background:#25D366;color:white;margin-bottom:12px">💬 WhatsApp Us Instead</a>
+    <button class="btn btn-green btn-full" onclick="sendBook()">Send Message</button>
+  </div>
+</div>
+<nav class="main-nav">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="hamburger-btn" onclick="openSidebar()"><span></span><span></span><span></span></button>
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12h8M12 8v8"/></svg></div><div class="nav-logo-text">Dr. Rigved Nittala<small>Surgical Oncologist</small></div></a>
+  </div>
+  <div class="nav-right"><button class="nav-book-btn" onclick="openBook()">📅 Book Consultation</button></div>
+</nav>
+
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="page-hero-label reveal">About</div>
+  <h1 class="reveal d1">The doctor behind<br>the <em>practice</em></h1>
+  <p class="lead reveal d2">Treatment decisions in cancer care must be informed and not rushed, and one should explore effective oncology solutions for optimal cancer treatment.</p>
+</div>
+
+<div class="section">
+  <div class="profile-wrap">
+    <div class="profile-left">
+      <div class="profile-photo-card reveal">
+        <img src="doctor-photo.jpg" alt="Dr. Rigved Nittala"/>
+        <div class="profile-photo-info">
+          <div class="profile-name">Dr. Rigved Nittala</div>
+          <div class="profile-role">Director of Oncology Services · Medicover Hospitals</div>
+          <div class="chip-row"><span class="chip">MCh Surgical Oncology</span><span class="chip">Uniportal VATS</span><span class="chip">Minimally Invasive Surgery</span></div>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="info-block reveal d1">
+          <div class="info-row"><div class="info-icon">🏥</div><div><div class="info-label">Currently</div><div class="info-val">Director of Oncology Services</div><div class="info-sub">Medicover Hospitals, Financial District, Hyderabad</div></div></div>
+          <div class="info-row"><div class="info-icon">🎓</div><div><div class="info-label">Qualification</div><div class="info-val">MCh Surgical Oncology</div><div class="info-sub">Tata Memorial Centre, Mumbai</div></div></div>
+          <div class="info-row"><div class="info-icon">🕐</div><div><div class="info-label">Clinic Hours</div><div class="info-val">Mon – Sat, 9 AM – 4 PM</div><div class="green-pill"><span class="status-dot"></span>Accepting Patients</div></div></div>
+          <div class="info-row"><div class="info-icon">📞</div><div><div class="info-label">Phone</div><div class="info-val"><a href="tel:+917266969555" style="color:var(--green);text-decoration:none">+91 726 6969 555</a></div></div></div>
+          <div class="info-row"><div class="info-icon">✉️</div><div><div class="info-label">Email</div><div class="info-val"><a href="mailto:drrigved@drrigved.com" style="color:var(--green);text-decoration:none;font-size:14px">drrigved@drrigved.com</a></div></div></div>
+        </div>
+        <div style="margin-top:20px" class="reveal d2">
+          <a href="https://www.linkedin.com/in/drrigvednittala/" target="_blank" class="linkedin-big">
+            <div class="li-logo"><svg viewBox="0 0 24 24" fill="#0077B5" width="28" height="28"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div><div class="li-name">Rigved N</div><div class="li-sub">linkedin.com/in/drrigvednittala</div></div>
+            <div style="color:rgba(255,255,255,.7);margin-left:auto;font-size:20px">→</div>
+          </a>
+          <a href="https://www.researchgate.net/profile/Rigved-Nittala" target="_blank" class="social-card"><div class="social-icon-box">🔬</div><div><div class="social-name">ResearchGate</div><div class="social-handle">24 Publications · 21 Citations</div></div><span style="margin-left:auto;color:var(--green)">→</span></a>
+          <a href="https://twitter.com/RigvedN" target="_blank" class="social-card"><div class="social-icon-box">𝕏</div><div><div class="social-name">Twitter / X</div><div class="social-handle">@RigvedN</div></div><span style="margin-left:auto;color:var(--green)">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-right">
+      <div class="sec-divider reveal"><div class="sec-divider-line"></div><div class="sec-divider-label">In a Nutshell</div><div class="sec-divider-line"></div></div>
+      <div class="bio-card reveal d1">
+        <div class="bio-card-title">🩺 Who I Am</div>
+        <ul>
+          <li>I am a surgical oncologist with over a decade of experience managing <strong>complex cancers of the gastrointestinal tract, breast, thorax, and head and neck.</strong></li>
+          <li>My training at <strong>Tata Memorial Centre, Mumbai</strong> — India's premier cancer institution — and <strong>Malabar Cancer Centre, Thalassery</strong>, shaped a practice philosophy rooted in evidence-based oncosurgery, multidisciplinary decision-making, and compassionate patient communication.</li>
+        </ul>
+      </div>
+
+      <div class="sec-divider reveal"><div class="sec-divider-line"></div><div class="sec-divider-label">Been There, Done That</div><div class="sec-divider-line"></div></div>
+      <div class="bio-card navy reveal d1">
+        <div class="bio-card-title">🏗️ Beyond the Operating Theatre</div>
+        <ul>
+          <li>Beyond the operating theatre, I have <strong>built surgical oncology units from the ground up</strong> — including establishing specialty services at HBCHRC Visakhapatnam.</li>
+          <li>I am deeply invested in <strong>cancer care systems, clinician education, and public health communication.</strong></li>
+          <li>I actively contribute to research and have <strong>21+ peer-reviewed publications</strong>, with ongoing work in cancer diagnosis communication practices across Indian healthcare settings.</li>
+        </ul>
+      </div>
+
+      <div class="sec-divider reveal"><div class="sec-divider-line"></div><div class="sec-divider-label">My Journey</div><div class="sec-divider-line"></div></div>
+      <img src="career-map.png" alt="Dr. Rigved Nittala Journey Across Leading Cancer Centres in India" class="career-img reveal d1"/>
+
+      <div class="sec-divider reveal"><div class="sec-divider-line"></div><div class="sec-divider-label">Experience</div><div class="sec-divider-line"></div></div>
+      <div class="exp-card current reveal">
+        <div class="current-pill"><span class="status-dot"></span> Current</div>
+        <div class="exp-role">Director of Oncology Services</div>
+        <div class="exp-org">Medicover Hospitals · Financial District, Hyderabad · Full-time</div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="exp-role">Associate Professor &amp; Incharge — Surgical Oncology</div>
+        <div class="exp-org">Homi Bhabha Cancer Hospital &amp; Research Centre · Visakhapatnam</div>
+        <ul class="exp-bullets">
+          <li>Led a surgical oncology unit with <strong>1,500+ surgeries annually</strong></li>
+          <li>Performed 20+ major complex oncological resections annually including oesophagectomies, gastrectomies, Whipple procedures and pediatric cancers</li>
+          <li>Established Breast Oncology, Thoracic, GI, Pediatric and Uro Oncology divisions</li>
+          <li>Mentored MCh and MS surgical residents; contributed to 20+ peer-reviewed publications</li>
+        </ul>
+      </div>
+
+      <div class="sec-divider reveal"><div class="sec-divider-line"></div><div class="sec-divider-label">Education</div><div class="sec-divider-line"></div></div>
+      <div class="edu-card reveal"><div class="edu-icon">🎓</div><div><div class="edu-deg">MCh — Surgical Oncology</div><div class="edu-school">Tata Memorial Centre, Mumbai</div></div></div>
+      <div class="edu-card reveal d1"><div class="edu-icon">🏫</div><div><div class="edu-deg">Fellow Surgical Oncology</div><div class="edu-school">Malabar Cancer Centre, Thalassery</div><div style="font-size:14px;color:var(--grey-text);margin-top:4px">Head &amp; Neck · Breast &amp; Gynaec · GI &amp; Thoracic · Bone &amp; Soft Tissue</div></div></div>
+      <div class="edu-card reveal d2"><div class="edu-icon">🏛️</div><div><div class="edu-deg">MS — General Surgery</div><div class="edu-school">Government Medical College, Kozhikode, Kerala</div></div></div>
+      <div class="edu-card reveal"><div class="edu-icon">📚</div><div><div class="edu-deg">MBBS</div><div class="edu-school">The Maharaja Sayajirao University of Baroda</div></div></div>
+
+      <div class="sec-divider reveal"><div class="sec-divider-line"></div><div class="sec-divider-label">Skills</div><div class="sec-divider-line"></div></div>
+      <div class="skills-wrap reveal">
+        <span class="skill hi">Surgical Oncology</span><span class="skill hi">Uniportal VATS</span><span class="skill hi">GI-HPB Surgery</span><span class="skill hi">Thoracic Surgery</span><span class="skill hi">Minimally Invasive Surgery</span><span class="skill hi">Pediatric Oncology</span><span class="skill">Colorectal Surgery</span><span class="skill">Head &amp; Neck Surgery</span><span class="skill">Breast Surgery</span><span class="skill">Gynecologic Oncology</span><span class="skill">Soft Tissue Sarcoma</span><span class="skill">Multidisciplinary Oncology</span><span class="skill">Tumor Board</span><span class="skill">Cancer Care Systems</span><span class="skill">Patient Advocacy</span><span class="skill">Research &amp; Academic</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div style="background:var(--navy);padding:72px 28px" id="contact">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <div>
+      <div class="section-label reveal" style="color:rgba(255,255,255,.5)">Contact</div>
+      <h2 class="reveal d1" style="color:white">Let's navigate<br><em style="color:var(--green-light)">this together</em></h2>
+      <p class="lead reveal d2" style="color:rgba(255,255,255,.7)">Reach out for an affordable, compassionate consultation or second opinion.</p>
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px" class="reveal d2">
+        <a href="tel:+917266969555" style="display:flex;align-items:center;gap:14px;padding:15px 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);text-decoration:none;color:white;transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'"><span>📞</span><div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);font-family:var(--sans);margin-bottom:2px">Phone</div><div style="font-size:16px;font-weight:500">+91 726 6969 555</div></div></a>
+        <a href="mailto:drrigved@drrigved.com" style="display:flex;align-items:center;gap:14px;padding:15px 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);text-decoration:none;color:white;transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'"><span>✉️</span><div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);font-family:var(--sans);margin-bottom:2px">Email</div><div style="font-size:16px;font-weight:500">drrigved@drrigved.com</div></div></a>
+        <a href="https://wa.me/917266969555" target="_blank" style="display:flex;align-items:center;gap:14px;padding:15px 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);text-decoration:none;color:white;transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'"><span>💬</span><div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);font-family:var(--sans);margin-bottom:2px">WhatsApp</div><div style="font-size:16px;font-weight:500">Message directly</div></div></a>
+      </div>
+    </div>
+    <div style="background:white;border-radius:var(--radius-xl);padding:32px" class="reveal d1">
+      <h3 style="margin-bottom:4px">Send a Note</h3>
+      <p style="font-size:15px;color:var(--grey-text);margin-bottom:22px">We will get back within 24 hours.</p>
+      <div class="fg-row"><div class="fg"><label>Name</label><input type="text" id="cname" placeholder="Your full name"></div><div class="fg"><label>Phone</label><input type="tel" id="cphone" placeholder="+91 XXXXX XXXXX"></div></div>
+      <div class="fg"><label>Email</label><input type="email" id="cemail" placeholder="your@email.com"></div>
+      <div class="fg"><label>Consultation Type</label><select id="ctype"><option value="">Select...</option><option>First Consultation</option><option>Second Opinion on Diagnosis</option><option>Second Opinion on Treatment</option><option>Post-Surgery Follow-Up</option><option>Research Enquiry</option></select></div>
+      <div class="fg"><label>Message</label><textarea id="cmsg" placeholder="Briefly describe your situation..."></textarea></div>
+      <a href="https://wa.me/917266969555" target="_blank" class="btn btn-full" style="background:#25D366;color:white;margin-bottom:12px">💬 Message on WhatsApp</a>
+      <button class="btn btn-green btn-full" onclick="sendContact()">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<footer class="main-footer">
+  <div class="footer-logo">Dr. Rigved Nittala</div>
+  <p class="footer-tagline">MCh Surgical Oncologist · Director of Oncology Services<br>Medicover Hospitals, Financial District, Hyderabad</p>
+  <div class="footer-links"><a href="tel:+917266969555">📞 +91 726 6969 555</a><a href="mailto:drrigved@drrigved.com">✉️ drrigved@drrigved.com</a><a href="https://wa.me/917266969555" target="_blank">💬 WhatsApp</a><a href="https://www.linkedin.com/in/drrigvednittala/" target="_blank">💼 LinkedIn</a><a href="https://www.researchgate.net/profile/Rigved-Nittala" target="_blank">🔬 ResearchGate</a><a href="#contact">📅 Book Appointment</a></div>
+  <div class="footer-copy">© 2026 Dr. Rigved Nittala · All Rights Reserved</div>
+</footer>
+</div>
+
+<div class="float-btns">
+  <a href="https://wa.me/917266969555" class="float-wa" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+  <button class="float-book" onclick="openBook()">📅 Book Appointment</button>
+</div>
+
+<script>
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebarOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');document.body.style.overflow='';}
+function openBook(){document.getElementById('bookPanel').classList.add('open');document.getElementById('panelOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closePanel(){document.getElementById('bookPanel').classList.remove('open');document.getElementById('panelOverlay').classList.remove('open');document.body.style.overflow='';}
+function sendBook(){var name=document.getElementById('bname').value.trim();var email=document.getElementById('bemail').value.trim();if(!name||!email){alert('Please fill in your name and email.');return;}var sub=encodeURIComponent('Consultation Request '+name);var body=encodeURIComponent('Name: '+name+'\nEmail: '+email);window.location.href='mailto:drrigved@drrigved.com?subject='+sub+'&body='+body;}
+function sendContact(){var name=document.getElementById('cname').value.trim();var email=document.getElementById('cemail').value.trim();var msg=document.getElementById('cmsg').value.trim();var type=document.getElementById('ctype').value;var phone=document.getElementById('cphone').value.trim();if(!name||!email||!msg){alert('Please fill in name, email and message.');return;}var sub=encodeURIComponent('Consultation Request '+name);var body=encodeURIComponent('Name: '+name+'\nPhone: '+(phone||'Not provided')+'\nEmail: '+email+'\nType: '+(type||'General')+'\n\nMessage:\n'+msg);window.location.href='mailto:drrigved@drrigved.com?subject='+sub+'&body='+body;}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
